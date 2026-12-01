@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Larp Client — Minecraft Java Edition Launcher for Windows</title>
+  <meta name="description" content="Larp Client is a fast, modern Minecraft: Java Edition launcher for Windows. Manage instances, install mods from Modrinth, switch skins and play Vanilla, Fabric or Forge in one click.">
+  <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fonts/Monocraft-Bold.ttf" as="font" type="font/ttf" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Larp Client">
+  <meta property="og:title" content="Larp Client — Your Minecraft. Your Rules.">
+  <meta property="og:description" content="A fast, modern Minecraft: Java Edition launcher for Windows. Instances, mods, skins and accounts in one place.">
+  <meta property="og:image" content="assets/launcher-home.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Larp Client",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "2.0.0",
+    "description": "Minecraft: Java Edition launcher for Windows with instances, Modrinth mods, skins and Microsoft sign-in.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- SVG sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="mark" viewBox="0 0 64 64" fill="none">
+        <ellipse cx="32" cy="33" rx="29" ry="10.5" transform="rotate(-20 32 33)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="120 62" stroke-dashoffset="-8" opacity=".55"/>
+        <g transform="rotate(-12 32 32)">
+          <path d="M21 14.5h27a3 3 0 0 1 3 3V34" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
+          <path d="M16.5 18.5h28a3 3 0 0 1 3 3V39" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".78"/>
+          <rect x="11" y="23" width="34" height="22" rx="3" fill="currentColor"/>
+          <path d="M20 27h5v9.5h11V41H20z" fill="#080808"/>
+        </g>
+        <path d="M4.6 41.2C9 47.4 26 47.6 44 41.4" stroke="#080808" stroke-width="7" stroke-linecap="round"/>
+        <path d="M4.6 41.2C9 47.4 26 47.6 44 41.4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-discord" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 5.4A16.6 16.6 0 0 0 15.5 4l-.5 1a15.3 15.3 0 0 0-6 0l-.5-1a16.6 16.6 0 0 0-4.1 1.4C1.8 9.3 1.1 13.1 1.4 16.9A16.8 16.8 0 0 0 6.5 19.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.7 16.7 0 0 0 5.1-2.6c.4-4.4-.6-8.2-3-11.5ZM8.7 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></symbol>
+      <symbol id="i-windows" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- NAVBAR -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#home" aria-label="Larp Client — home">
+        <svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="brand__word">LARP</span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Main">
+        <a href="#home" class="is-active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#download">Download</a>
+        <a href="https://discord.gg/yNV2xf3McF" data-link="discord" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <div class="nav__cta">
+        <a class="btn btn--sm btn--light" href="#download">
+          <svg aria-hidden="true"><use href="#i-download"/></svg><span>Download</span>
+        </a>
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile" id="mobileMenu" hidden>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#download">Download</a>
+      <a href="https://discord.gg/yNV2xf3McF" data-link="discord" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <canvas class="hero__particles" id="particles" aria-hidden="true"></canvas>
+      <div class="hero__glow hero__glow--a" data-parallax="-0.15" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--b" data-parallax="0.1" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow hero-in" style="--d:0">
+            <span class="dot"></span> <span>Minecraft: Java Edition launcher · <span class="nowrap">v<span data-version>2.0.0</span></span></span>
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero-in" style="--d:1">LARP</span>
+            <span class="hero__title-2 hero-in" style="--d:2">CLIENT</span>
+          </h1>
+          <p class="hero__tag hero-in" style="--d:3">Your Minecraft. Your Rules.</p>
+          <p class="hero__lead hero-in" style="--d:4">
+            A lightweight Windows launcher built for players who want control. Run every version side by side,
+            pull mods straight from Modrinth, swap skins and jump into the game in one click.
+          </p>
+          <div class="hero__actions hero-in" style="--d:5">
+            <a class="btn btn--light btn--lg" href="#download" data-link="download-cta">
+              <svg aria-hidden="true"><use href="#i-download"/></svg>
+              <span>Download Client</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="https://discord.gg/yNV2xf3McF" data-link="discord" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-discord"/></svg>
+              <span>Join Discord</span>
+            </a>
+          </div>
+          <ul class="hero__meta hero-in" style="--d:6">
+            <li><svg aria-hidden="true"><use href="#i-windows"/></svg> Windows 10 / 11</li>
+            <li>Vanilla · Fabric · Forge</li>
+            <li>Free</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual hero-in" style="--d:3">
+          <div class="tilt" id="heroTilt">
+            <div class="mock-host" data-mockup="start" data-static></div>
+            <div class="tilt__shine" aria-hidden="true"></div>
+          </div>
+          <div class="float-chip float-chip--a" data-parallax="-0.25">
+            <span class="chip-dot"></span> Ready to play
+          </div>
+          <div class="float-chip float-chip--b" data-parallax="0.2">
+            <b>1.8.9</b> · Vanilla
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#showcase" aria-label="Scroll to discover">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- SHOWCASE: perspective reveal -->
+    <section class="showcase" id="showcase" aria-labelledby="showcase-title">
+      <div class="showcase__sticky">
+        <div class="showcase__head">
+          <p class="eyebrow">Larp Client <span data-version>2.0.0</span></p>
+          <h2 class="showcase__title" id="showcase-title">One window.<br><span class="dim">Every world you play.</span></h2>
+        </div>
+        <div class="showcase__stage">
+          <div class="showcase__device" id="showcaseDevice">
+            <div class="mock-host" data-mockup="start"></div>
+          </div>
+          <div class="showcase__floor" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATEMENT -->
+    <section class="statement" aria-label="About Larp Client">
+      <div class="wrap">
+        <p class="statement__text" data-words>
+          Most launchers get in your way. Larp Client gets out of it. A tiny native app with a Rust core,
+          a clean pixel-sharp interface and everything you need to play exactly the way you like.
+        </p>
+      </div>
+    </section>
+
+    <!-- STORY: pinned launcher, chapters -->
+    <section class="story" id="tour" aria-labelledby="story-title">
+      <div class="wrap story__wrap">
+        <h2 class="visually-hidden" id="story-title">Take the tour</h2>
+        <div class="story__pin">
+          <div class="story__device">
+            <div class="mock-host" data-mockup="start" id="storyMock"></div>
+          </div>
+          <div class="story__progress" aria-hidden="true">
+            <span class="story__bar" id="storyBar"></span>
+          </div>
+          <ol class="story__steps" aria-hidden="true">
+            <li class="is-active">Home</li><li>Instances</li><li>Mods</li><li>Skins</li><li>Settings</li>
+          </ol>
+        </div>
+
+        <div class="story__chapters">
+          <article class="chapter is-active" data-view="start">
+            <span class="chapter__num">01 — Home</span>
+            <h3>Everything at a glance.</h3>
+            <p>Your profile, playtime, favourite servers and the latest updates — on one screen. Pick an instance from the bar at the bottom and hit <b>Play</b>.</p>
+            <ul class="ticks"><li>Live server list</li><li>Last played instance remembered</li><li>Keyboard shortcuts for every tab</li></ul>
+          </article>
+          <article class="chapter" data-view="instances">
+            <span class="chapter__num">02 — Instances</span>
+            <h3>One launcher.<br>Every setup.</h3>
+            <p>Keep your 1.8.9 PvP profile, a modded survival world and a fresh snapshot completely separate. Each instance has its own version, loader, mods and settings.</p>
+            <ul class="ticks"><li>Vanilla, Fabric and Forge</li><li>Isolated folders per instance</li><li>Duplicate and tweak in seconds</li></ul>
+          </article>
+          <article class="chapter" data-view="mods">
+            <span class="chapter__num">03 — Mods</span>
+            <h3>Mods in seconds,<br>not tabs.</h3>
+            <p>Search Modrinth from inside the launcher and install mods into the right instance automatically — matched to its version and loader.</p>
+            <ul class="ticks"><li>Built-in Modrinth search</li><li>Version-aware installs</li><li>Enable or remove with one click</li></ul>
+          </article>
+          <article class="chapter" data-view="skins">
+            <span class="chapter__num">04 — Skins</span>
+            <h3>Look like you.</h3>
+            <p>Preview your character in full 3D, keep a library of skins and switch between classic and slim models before you join a server.</p>
+            <ul class="ticks"><li>Interactive 3D preview</li><li>Personal skin library</li><li>Classic & slim arms</li></ul>
+          </article>
+          <article class="chapter" data-view="settings">
+            <span class="chapter__num">05 — Settings</span>
+            <h3>Tuned,<br>not tangled.</h3>
+            <p>Larp downloads the right Java runtime for you and verifies it before use. Set memory, resolution and launch behaviour without touching a config file.</p>
+            <ul class="ticks"><li>Automatic Java (Eclipse Adoptium)</li><li>Memory slider per instance</li><li>Signed automatic updates</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="numbers" aria-label="Larp Client in numbers">
+      <div class="wrap numbers__grid">
+        <div class="num reveal" style="--d:0">
+          <span class="num__val"><span data-count="9.9" data-decimals="1">9.9</span><small>MB</small></span>
+          <span class="num__label">Installer size</span>
+        </div>
+        <div class="num reveal" style="--d:1">
+          <span class="num__val"><span data-count="3">3</span></span>
+          <span class="num__label">Game flavours: Vanilla, Fabric, Forge</span>
+        </div>
+        <div class="num reveal" style="--d:2">
+          <span class="num__val"><span data-count="1">1</span><small>click</small></span>
+          <span class="num__label">From launcher to main menu</span>
+        </div>
+        <div class="num reveal" style="--d:3">
+          <span class="num__val">SHA<small>-256</small></span>
+          <span class="num__label">Verified Java downloads</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow reveal">Features</p>
+          <h2 class="sec-title reveal" id="features-title" style="--d:1">Built for the way<br><span class="dim">you actually play.</span></h2>
+        </header>
+
+        <div class="cards">
+          <article class="card reveal" style="--d:0">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="13" height="13" rx="2"/><rect x="10" y="10" width="13" height="13" rx="2" fill="#111"/><rect x="15" y="15" width="12" height="12" rx="2" fill="#111"/></svg>
+            </div>
+            <h3>Multiple Instances</h3>
+            <p>Manage as many Minecraft setups as you want — each with its own version, loader, mods and saves.</p>
+          </article>
+          <article class="card reveal" style="--d:1">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="3" width="10" height="10"/><rect x="11" y="13" width="10" height="9"/><path d="M11 13H6v9M21 13h5v9M13 22v7M19 22v7"/></svg>
+            </div>
+            <h3>Custom Skins</h3>
+            <p>Personalise your character with a live 3D preview and a library of skins ready to switch.</p>
+          </article>
+          <article class="card reveal" style="--d:2">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18 3 7 18h8l-1 11 11-15h-8z"/></svg>
+            </div>
+            <h3>Performance</h3>
+            <p>A native Rust core and a tiny installer. The launcher stays light so your PC can focus on the game.</p>
+          </article>
+          <article class="card reveal" style="--d:3">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="M3 11h26M10 11v15"/></svg>
+            </div>
+            <h3>Modern Interface</h3>
+            <p>A clean, pixel-sharp design with clear navigation, keyboard shortcuts and zero clutter.</p>
+          </article>
+          <article class="card reveal" style="--d:4">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9h20M6 16h20M6 23h12"/><circle cx="24" cy="23" r="3"/></svg>
+            </div>
+            <h3>Version Support</h3>
+            <p>Choose from Mojang's official version list — from classic 1.8.9 PvP to the newest releases.</p>
+          </article>
+          <article class="card reveal" style="--d:5">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h8M19 9h8M5 23h14M25 23h2"/><circle cx="16" cy="9" r="3"/><circle cx="22" cy="23" r="3"/></svg>
+            </div>
+            <h3>Easy Management</h3>
+            <p>Accounts, Java, memory and launch options in one settings screen — no config files needed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOADERS MARQUEE -->
+    <section class="marquee" aria-label="Supported loaders and services">
+      <div class="marquee__track">
+        <span>Vanilla</span><i></i><span>Fabric</span><i></i><span>Forge</span><i></i><span>Modrinth</span><i></i><span>Microsoft Sign-in</span><i></i><span>Eclipse Adoptium</span><i></i><span>Auto Updates</span><i></i>
+        <span aria-hidden="true">Vanilla</span><i></i><span aria-hidden="true">Fabric</span><i></i><span aria-hidden="true">Forge</span><i></i><span aria-hidden="true">Modrinth</span><i></i><span aria-hidden="true">Microsoft Sign-in</span><i></i><span aria-hidden="true">Eclipse Adoptium</span><i></i><span aria-hidden="true">Auto Updates</span><i></i>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section class="shots" id="screenshots" aria-labelledby="shots-title">
+      <div class="wrap">
+        <header class="sec-head sec-head--row">
+          <div>
+            <p class="eyebrow reveal">Screenshots</p>
+            <h2 class="sec-title reveal" id="shots-title" style="--d:1">See it in action.</h2>
+          </div>
+          <div class="shots__nav reveal" style="--d:2">
+            <button class="round-btn" id="shotPrev" aria-label="Previous screenshot"><svg style="transform:scaleX(-1)"><use href="#i-chevron"/></svg></button>
+            <button class="round-btn" id="shotNext" aria-label="Next screenshot"><svg><use href="#i-chevron"/></svg></button>
+          </div>
+        </header>
+      </div>
+
+      <div class="carousel reveal" style="--d:2" id="carousel" aria-roledescription="carousel">
+        <div class="carousel__track" id="carouselTrack">
+          <figure class="slide is-active" aria-label="1 of 5">
+            <div class="slide__frame">
+              <img src="assets/launcher-home.webp" width="1182" height="714" alt="Larp Client home screen with player skin, server list and news" loading="lazy" decoding="async">
+            </div>
+            <figcaption><b>Home</b> Profile, servers and news in one view</figcaption>
+          </figure>
+          <figure class="slide" aria-label="2 of 5">
+            <div class="slide__frame"><div class="mock-host" data-mockup="instances" data-static></div></div>
+            <figcaption><b>Instances</b> Separate setups for every version</figcaption>
+          </figure>
+          <figure class="slide" aria-label="3 of 5">
+            <div class="slide__frame"><div class="mock-host" data-mockup="mods" data-static></div></div>
+            <figcaption><b>Mods</b> Modrinth search built right in</figcaption>
+          </figure>
+          <figure class="slide" aria-label="4 of 5">
+            <div class="slide__frame"><div class="mock-host" data-mockup="skins" data-static></div></div>
+            <figcaption><b>Skins</b> 3D preview and skin library</figcaption>
+          </figure>
+          <figure class="slide" aria-label="5 of 5">
+            <div class="slide__frame"><div class="mock-host" data-mockup="settings" data-static></div></div>
+            <figcaption><b>Settings</b> Java, memory and launch options</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="dots" id="carouselDots" role="tablist" aria-label="Choose screenshot"></div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="download" id="download" aria-labelledby="dl-title">
+      <div class="download__glow" data-parallax="-0.12" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="download__card reveal">
+          <svg class="download__mark" aria-hidden="true"><use href="#mark"/></svg>
+          <h2 class="download__title" id="dl-title">Ready to play?</h2>
+          <p class="download__lead">Experience Minecraft with Larp Client.</p>
+
+          <a class="btn btn--light btn--xl" id="downloadBtn" href="https://github.com/LarpClient/larp-client/releases/latest/download/LarpClientSetup.exe" data-link="download" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-windows"/></svg>
+            <span>Download for Windows</span>
+          </a>
+          <p class="download__note" id="downloadNote">Version <b data-version>2.0.0</b> · 64-bit installer · <span data-size>9.9 MB</span></p>
+
+          <dl class="specs">
+            <div class="spec"><dt>Current version</dt><dd>v<span data-version>2.0.0</span></dd></div>
+            <div class="spec"><dt>Platform</dt><dd><svg aria-hidden="true"><use href="#i-windows"/></svg> Windows</dd></div>
+            <div class="spec"><dt>Updates</dt><dd>Automatic &amp; signed</dd></div>
+          </dl>
+
+          <div class="reqs">
+            <h3>System requirements</h3>
+            <ul>
+              <li><span>OS</span>Windows 10 or 11 (64-bit)</li>
+              <li><span>Memory</span>4 GB RAM · 8 GB recommended</li>
+              <li><span>Runtime</span>Microsoft Edge WebView2 (included with Windows 11)</li>
+              <li><span>Java</span>Installed automatically by the launcher</li>
+              <li><span>Network</span>Internet connection for sign-in and downloads</li>
+              <li><span>Account</span>Minecraft: Java Edition (Microsoft account)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__wrap">
+        <header class="sec-head">
+          <p class="eyebrow reveal">FAQ</p>
+          <h2 class="sec-title reveal" id="faq-title" style="--d:1">Questions,<br><span class="dim">answered.</span></h2>
+          <p class="faq__side reveal" style="--d:2">Still stuck? Ask the community on <a href="https://discord.gg/yNV2xf3McF" data-link="discord" target="_blank" rel="noopener">Discord</a>.</p>
+        </header>
+        <div class="faq__list">
+          <details class="qa reveal" style="--d:0">
+            <summary>What is Larp Client?<i aria-hidden="true"></i></summary>
+            <div class="qa__body"><p>Larp Client is a desktop launcher for Minecraft: Java Edition on Windows. It lets you create separate game instances, install mods from Modrinth, manage skins and accounts, and launch Vanilla, Fabric or Forge from one clean interface.</p></div>
+          </details>
+          <details class="qa reveal" style="--d:1">
+            <summary>Is Larp Client free?<i aria-hidden="true"></i></summary>
+            <div class="qa__body"><p>Yes. Larp Client is free to download and use. To play Minecraft itself you need a Minecraft: Java Edition account, which you sign in with through Microsoft.</p></div>
+          </details>
+          <details class="qa reveal" style="--d:2">
+            <summary>Which Minecraft versions are supported?<i aria-hidden="true"></i></summary>
+            <div class="qa__body"><p>You can pick versions from Mojang's official release list — from classic 1.8.9 up to the latest releases — and run them as Vanilla, or with Fabric or Forge where those loaders are available for that version.</p></div>
+          </details>
+          <details class="qa reveal" style="--d:3">
+            <summary>How do I install Larp Client?<i aria-hidden="true"></i></summary>
+            <div class="qa__body">
+              <ol>
+                <li>Download the Windows installer from the <a href="#download">download section</a>.</li>
+                <li>Run the installer — no administrator rights needed.</li>
+                <li>Sign in with your Microsoft account.</li>
+                <li>Create an instance and press <b>Play</b>. Java is downloaded automatically.</li>
+              </ol>
+            </div>
+          </details>
+          <details class="qa reveal" style="--d:4">
+            <summary>Is Larp Client safe?<i aria-hidden="true"></i></summary>
+            <div class="qa__body"><p>Sign-in happens on Microsoft's own login page, so Larp never sees your password. Account tokens are kept in the Windows Credential Manager, Java runtimes are checked against Eclipse Adoptium's SHA-256 checksums, and launcher updates are cryptographically signed before they install.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#home" aria-label="Larp Client — back to top">
+          <svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg>
+          <span class="brand__word">LARP</span>
+        </a>
+        <p>A fast, modern launcher for Minecraft: Java Edition. Built by players, for players.</p>
+      </div>
+      <nav class="footer__col" aria-label="Product">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <nav class="footer__col" aria-label="Community">
+        <h4>Community</h4>
+        <a href="https://discord.gg/yNV2xf3McF" data-link="discord" target="_blank" rel="noopener">Discord</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+    <div class="wrap footer__bottom">
+      <span>Copyright © <span id="year">2026</span> Larp Client. All rights reserved.</span>
+      <span class="footer__legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

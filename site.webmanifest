@@ -1,0 +1,8 @@
+{
+  "name": "Larp Client",
+  "short_name": "Larp",
+  "icons": [{ "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "theme_color": "#080808",
+  "background_color": "#080808",
+  "display": "standalone"
+}
